@@ -1,0 +1,8 @@
+{% macro js_sweetalert2(title="Information", pos="center", icon="", show_confirm=true, delay=none, html='I will close in <b></b> seconds.', toast=false, theme="light") %}
+  {% set theme = "dark" if g.dark_mode else "light" %}
+  {% if delay %}
+    js_notify_autoclose(`{{ title }}`, `{{ pos }}`, "{{ icon }}", false, {{ delay }}, `{{ html|safe }}`, {{ toast|tojson }}, {{ theme|tojson }});
+  {% else %}
+    js_notify(`{{ title }}`, "{{ pos }}", "{{ icon }}", {{ show_confirm|tojson }}, {{ theme|tojson }});
+  {% endif %}
+{% endmacro %}
